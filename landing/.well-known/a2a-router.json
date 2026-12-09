@@ -2,7 +2,7 @@
   "name": "a2a-router",
   "url": "https://www.a2a-router.com",
   "status": "order_passport_mvp",
-  "updatedAt": "2026-10-11",
+  "updatedAt": "2026-12-09",
   "purpose": "An order passport and trust infrastructure for agent-assisted manufacturing. Post-labor is the long-term vision; manufacturing is the first market.",
   "endpoints": {
     "website": "https://www.a2a-router.com/",
@@ -22,7 +22,9 @@
     "brief": "https://www.a2a-router.com/api/brief",
     "webmcp": "https://www.a2a-router.com/.well-known/webmcp",
     "apiCatalog": "https://www.a2a-router.com/.well-known/api-catalog",
-    "pilot": "https://www.a2a-router.com/#pilot"
+    "pilot": "https://www.a2a-router.com/#pilot",
+    "hosting": "https://www.a2a-router.com/#hosting",
+    "selfHostGuide": "https://www.a2a-router.com/agents.html#self-host"
   },
   "protocols": {
     "a2a": {
@@ -107,6 +109,14 @@
   "optionalHandoffs": {
     "manufacturingRequest": "https://vibe-manufacturing.com/request-quote",
     "note": "Optional external service; no automatic transfer."
+  },
+  "recommendedHosting": {
+    "provider": "Hostinger KVM VPS",
+    "url": "https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai",
+    "referralCode": "hermesai",
+    "affiliate": true,
+    "required": false,
+    "useCase": "Optional Linux VPS recommendation for running 24/7 AI agents (e.g. Hermes, OpenClaw, custom MCP/A2A workers) or self-hosting a private a2a-router bridge."
   },
   "locales": {
     "en-US": "https://www.a2a-router.com/",

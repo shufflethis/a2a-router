@@ -31,7 +31,7 @@ self-attested. The authoritative new status is [GET /api/status](https://www.a2a
 
 ## Next product stages
 
-1. Recruit 10–20 manufacturers and buyers with real manufacturing orders.
+1. Recruit 10-20 manufacturers and buyers with real manufacturing orders.
 2. Pilot paid evidence review: company identity, capabilities, certificate scope and expiry.
 3. Build a centrally persisted, access-controlled ledger with identified counterparties and order evidence.
 4. Validate provider-managed milestone payments and a dispute process after real order volume exists.

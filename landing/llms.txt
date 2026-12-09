@@ -17,7 +17,8 @@ US English is the default at https://www.a2a-router.com/. Simplified Chinese: ht
 ## Main pages
 - [Product and brief builder](https://www.a2a-router.com/)
 - [US$500 guided pilot inquiry](https://www.a2a-router.com/#pilot)
-- [Agent documentation](https://www.a2a-router.com/agents.html)
+- [Self-hosting & recommended agent VPS](https://www.a2a-router.com/#hosting)
+- [Agent documentation & VPS setup](https://www.a2a-router.com/agents.html)
 - [Current product status](https://www.a2a-router.com/api/status)
 - [Repository](https://github.com/shufflethis/a2a-router)
 - [Pilot contact](mailto:go@vibe-manufacturing.com)
@@ -41,3 +42,6 @@ Paid factory audits, a centrally persisted evidence-backed ledger, provider-mana
 The signed Agent Card and Trust-Pledge are unchanged historical bridge metadata and remain self-attested. Consult /api/status for the new product status. A cryptographic signature on a pledge does not establish manufacturing quality.
 
 Vibe Manufacturing is an optional external RFQ handoff at https://vibe-manufacturing.com/request-quote. It is not required to use a2a-router. No brief is automatically transferred.
+
+## Optional agent hosting (affiliate recommendation)
+No VPS is required to use the browser-local order passport or public endpoints. For teams running 24/7 AI agents (such as Hermes, OpenClaw, or custom MCP/A2A workers) or self-hosting a private a2a-router bridge, we recommend Hostinger KVM VPS: https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai (affiliate link, referral code hermesai). a2a-router is MIT-licensed and works on any Linux VPS.

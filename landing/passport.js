@@ -19,7 +19,7 @@
   function validTime(time) { return typeof time === 'string' && !Number.isNaN(Date.parse(time)) && new Date(time).toISOString() === time; }
   function validateEvent(type, note, evidence) {
     if (!Object.hasOwn(labels, type)) throw new Error('Unbekannter Ereignistyp.');
-    if (typeof note !== 'string' || note.trim().length < 3 || note.length > 2000) throw new Error('Bitte eine Notiz mit 3–2000 Zeichen eintragen.');
+    if (typeof note !== 'string' || note.trim().length < 3 || note.length > 2000) throw new Error('Bitte eine Notiz mit 3-2000 Zeichen eintragen.');
     if (typeof evidence !== 'string' || evidence.length > 1000) throw new Error('Belegverweis darf höchstens 1000 Zeichen haben.');
   }
   async function verify(passport) {

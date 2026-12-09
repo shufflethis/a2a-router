@@ -12,6 +12,50 @@
   let draft;
   let busy = false;
   let storageError = false;
+  const copyTimers = new WeakMap();
+  let lastCopyAnnouncement = '';
+  function reportCopy(button, ok) {
+    const tip = button.nextElementSibling;
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    let text = ok ? t('copied') : t('copyFailed');
+    if (text === lastCopyAnnouncement) text += '\u00A0';
+    lastCopyAnnouncement = text;
+    if (tip) tip.textContent = '';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    if (tip) requestAnimationFrame(() => { tip.textContent = text; });
+    copyTimers.set(button, setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      if (tip) tip.textContent = '';
+    }, 2000));
+  }
+  async function copyFromTarget(button, target) {
+    if (!button || !target) return;
+    const text = target.matches('input, textarea') ? target.value : (target.textContent || '').trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(button, true);
+    } catch {
+      reportCopy(button, false);
+    }
+  }
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', event => {
+      if (event.command && event.command.startsWith('--copy')) copyFromTarget(event.source, event.target);
+    }, true);
+  } else {
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command^="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute('commandfor'));
+      if (target) copyFromTarget(button, target);
+    });
+  }
   function element(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -61,9 +105,54 @@
     const questions = [t('Technische Prüfung und Fertigbarkeit'), t('Identität, Fähigkeiten und Nachweise des Anbieters'), t('Preis, Kapazität und Lieferzeit im Angebot')];
     for (const key of Object.keys(missingLabels)) if (!result.brief[key]) questions.push(missingLabels[key]);
     byId('brief-unresolved').replaceChildren(...questions.map(text => element('li', text)));
+    const jsonSource = byId('brief-json-source');
+    if (jsonSource) jsonSource.textContent = JSON.stringify(result, null, 2);
+    const pilotLink = byId('pilot-from-brief');
+    if (pilotLink) {
+      const b = result.brief;
+      const subject = `${t('pilotSubjectPrefix')} (${b.quantity}x ${b.material})`;
+      const body = [
+        t('pilotBodyIntro'),
+        '',
+        `${t('Verfahren')}: ${t(M.processes[b.process].name)}`,
+        `${t('Material')}: ${b.material}`,
+        `${t('Stückzahl')}: ${b.quantity}`,
+        `${t('Lieferland')}: ${b.country}`,
+        `${t('Auftrag')}: ${b.description}`,
+        `${t('Abnahme')}: ${b.acceptance}`,
+        b.tolerance ? `${t('Toleranzen')}: ${b.tolerance}` : '',
+        b.finish ? `${t('Oberfläche')}: ${b.finish}` : '',
+        b.deadline ? `${t('Termin')}: ${b.deadline}` : '',
+        '',
+        t('pilotBodyOutro')
+      ].filter((line, index, list) => line !== '' || (index > 0 && list[index - 1] !== '')).join('\n');
+      pilotLink.href = `mailto:go@vibe-manufacturing.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
     byId('brief-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
   }
   if (form) {
+    const exampleButton = byId('load-example');
+    if (exampleButton) {
+      const samples = {
+        en: { process: 'sheet_metal', material: 'Aluminum 6061-T6, 2.0 mm', quantity: '25', country: 'US', description: 'L-shaped sensor mounting bracket, 80 x 45 mm with two 90-degree bends and four M4 mounting holes.', acceptance: 'All 25 parts match the approved STEP/PDF drawing; hole spacing and bend angle measured on 5 sampled units.', tolerance: 'ISO 2768-mK', finish: 'Deburred, clear anodized' },
+        de: { process: 'sheet_metal', material: 'Aluminium EN AW-6082, 2,0 mm', quantity: '25', country: 'DE', description: 'L-förmiger Sensor-Haltewinkel, 80 x 45 mm mit zwei 90-Grad-Kanten und vier M4-Befestigungsbohrungen.', acceptance: 'Alle 25 Teile entsprechen der freigegebenen STEP/PDF-Zeichnung; Lochabstände und Biegewinkel an 5 Stichproben gemessen.', tolerance: 'ISO 2768-mK', finish: 'Entgratet, natur eloxiert' },
+        zh: { process: 'sheet_metal', material: '铝合金 6061-T6，厚度 2.0 mm', quantity: '25', country: 'CN', description: 'L 型传感器安装支架，80 x 45 mm，含两处 90 度折弯与四个 M4 安装孔。', acceptance: '25 件均符合批准的 STEP/PDF 图纸，并抽检 5 件测量记录孔间距与折弯角度。', tolerance: 'ISO 2768-mK', finish: '去毛刺，本色阳极氧化' }
+      };
+      exampleButton.addEventListener('click', () => {
+        const sample = samples[lang] || samples.en;
+        for (const [name, value] of Object.entries(sample)) {
+          const field = form.elements.namedItem(name);
+          if (field) field.value = value;
+        }
+        byId('form-error').textContent = '';
+        try {
+          preview(M.prepareBrief(Object.fromEntries(new FormData(form))));
+          message(t('exampleLoaded'));
+        } catch (error) {
+          byId('form-error').textContent = errorText(error);
+        }
+      });
+    }
     form.addEventListener('submit', event => { event.preventDefault(); byId('form-error').textContent = ''; try { preview(M.prepareBrief(Object.fromEntries(new FormData(form)))); } catch (error) { byId('form-error').textContent = errorText(error); } });
     byId('download-brief').addEventListener('click', () => { if (draft) download(draft, 'a2a-manufacturing-brief.json'); });
     byId('save-order').addEventListener('click', () => mutate(async orders => { if (!draft) return; const order = await P.create(draft.brief); message(t('Auftrag lokal gespeichert. Noch keine Anfrage gesendet.')); return [...orders, order]; }));

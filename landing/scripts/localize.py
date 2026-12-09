@@ -137,7 +137,7 @@ JETZT NUTZBAR|AVAILABLE NOW|现已可用
 Auftrags-Pass MVP|Order Passport MVP|订单档案 MVP
 Brief vorbereiten, lokale Historie erfassen, Hash-Kette prüfen und exportieren. REST, MCP, WebMCP und die bestehende Bridge.|Prepare a brief, record local events, verify the hash chain, and export. REST, MCP, WebMCP, and the existing protocol bridge.|准备制造要求、记录本地事件、检查哈希链并导出。支持 REST、MCP、WebMCP 和现有协议桥接。
 NÄCHSTER PILOT|NEXT PILOT|下一阶段试点
-10–20 Fertigungsanbieter|10–20 manufacturing suppliers|10–20 家制造供应商
+10-20 Fertigungsanbieter|10-20 manufacturing suppliers|10-20 家制造供应商
 Ziel: Anbieter persönlich prüfen und echte Aufträge begleiten. Voraussetzung: teilnehmende Fabriken, Käufer und konkrete Nachweise.|Goal: review suppliers directly and support real orders. Requires participating shops, buyers, and concrete evidence.|目标是直接审核供应商并跟进真实订单。前提是有参与的工厂、买家和具体凭证。
 NACH ECHTEN AUFTRÄGEN|AFTER REAL ORDERS|在真实订单产生后
 Gemeinsamer Trust Ledger|Shared Trust Ledger|共享信任账本
@@ -197,7 +197,7 @@ class Translate(HTMLParser):
         return lead+TRANSLATIONS[key][0 if self.locale=='en' else 1]+tail
     def handle_starttag(self,tag,attrs):
         if tag=='script':self.script=True
-        attrs=[(k,self.tr(v) if k in ['placeholder','aria-label'] else v) for k,v in attrs]
+        attrs=[('viewBox' if k=='viewbox' else k, self.tr(v) if k in ['placeholder','aria-label'] else v) for k,v in attrs]
         self.out.append('<'+tag+''.join(' '+k+('="'+escape(v,quote=True)+'"' if v is not None else '') for k,v in attrs)+'>')
     def handle_endtag(self,tag):
         self.out.append('</'+tag+'>')
@@ -215,14 +215,31 @@ meta={
 'zh':{'title':'a2a-router · 面向智能体经济的订单档案','description':'让智能体协调流程，由你定义成果。准备制造要求、设定验收标准并记录订单进展。免费订单档案 MVP，支持 A2A、MCP 和 WebMCP。','headline':'让智能体协调流程，由你定义最终成果。','ogDescription':'面向智能体辅助制造的订单档案，包含规格、验收标准与可导出的订单记录。','vision':'后劳动社会是愿景，可追溯制造订单是首个产品。','currency':'CNY','ogLocale':'zh_CN'},
 'de':{'title':'a2a-router · Aufträge für die Agenten-Ökonomie','description':'Dein Agent organisiert. Du bestimmst das Ergebnis. Erstelle einen Fertigungs-Auftrags-Pass mit Abnahmekriterien und dokumentiere den Verlauf. Lokal nutzbarer MVP mit A2A, MCP und WebMCP.','headline':'Dein Agent organisiert. Du bestimmst das Ergebnis.','ogDescription':'Ein Auftrags-Pass für agentengestützte Fertigung. Spezifikation, Abnahme und Auftragshistorie in einem exportierbaren Dokument.','vision':'Post-Labor als Vision. Nachvollziehbare Fertigungsaufträge als erstes Produkt.','currency':'EUR','ogLocale':'de_DE'}}
 pilot_meta = {
-    'en': ('a2a-router · $500 manufacturing pilot', 'One manufacturing order. Clear specs, quote comparisons, and documented approvals. US$500 personally guided pilot for US hardware teams. Inquire before you commit.'),
-    'de': ('a2a-router · Fertigungs-Pilot für 500 US-Dollar', 'Ein Fertigungsauftrag mit klaren Vorgaben, Angebotsvergleich und dokumentierten Freigaben. Persönlich begleiteter Pilot für 500 US-Dollar. Unverbindlich anfragen.'),
-    'zh': ('a2a-router · 500 美元制造订单试点', '面向美国硬件团队的制造订单试点。专人协助梳理规格、比较报价并记录批准与验收，每个订单 500 美元。免费咨询，确认范围后再决定委托。')
+    'en': ('a2a-router · $500 manufacturing pilot', 'One manufacturing order. Clear specs, quote comparisons, and documented approvals. US$500 personally guided pilot for hardware teams, plus self-hosted agent interfaces. Inquire before you commit.'),
+    'de': ('a2a-router · Fertigungs-Pilot für 500 US-Dollar', 'Ein Fertigungsauftrag mit klaren Vorgaben, Angebotsvergleich und dokumentierten Freigaben. Persönlich begleiteter Pilot für 500 US-Dollar plus offene Agenten-Schnittstellen. Unverbindlich anfragen.'),
+    'zh': ('a2a-router · 500 美元制造订单试点', '面向硬件团队的制造订单试点。专人协助梳理规格、比较报价并记录批准与验收，每个订单 500 美元，并支持智能体接口与自托管。免费咨询，确认范围后再决定委托。')
 }
 pilot_mail = {
-    'en': ('a2a-router — US$500 pilot inquiry', 'Hi a2a-router,\n\nI am interested in the US$500 guided manufacturing pilot.\n\nName and company:\nPart and quantity:\nExisting supplier or quotes:\nWhat I need help with:\nTarget delivery date:\n\nPlease confirm the scope and timeline before any paid work.\n'),
-    'de': ('a2a-router — Pilotanfrage für 500 US-Dollar', 'Hallo a2a-router,\n\nich interessiere mich für den begleiteten Fertigungs-Pilot für 500 US-Dollar.\n\nName und Unternehmen:\nTeil und Stückzahl:\nVorhandener Anbieter oder Angebote:\nDabei brauche ich Unterstützung:\nGewünschter Liefertermin:\n\nBitte vor kostenpflichtigen Leistungen Umfang und Zeitraum bestätigen.\n'),
-    'zh': ('a2a-router — 500 美元试点咨询', '你好，a2a-router：\n\n我对 500 美元的专人协助制造订单试点感兴趣。\n\n姓名和公司：\n零件和数量：\n已有供应商或报价：\n需要协助的事项：\n期望交付日期：\n\n请在开始任何收费服务前确认范围和时间安排。\n')
+    'en': ('a2a-router - US$500 pilot inquiry', 'Hi a2a-router,\n\nI am interested in the US$500 guided manufacturing pilot.\n\nName and company:\nPart and quantity:\nExisting supplier or quotes:\nWhat I need help with:\nTarget delivery date:\n\nPlease confirm the scope and timeline before any paid work.\n'),
+    'de': ('a2a-router - Pilotanfrage für 500 US-Dollar', 'Hallo a2a-router,\n\nich interessiere mich für den begleiteten Fertigungs-Pilot für 500 US-Dollar.\n\nName und Unternehmen:\nTeil und Stückzahl:\nVorhandener Anbieter oder Angebote:\nDabei brauche ich Unterstützung:\nGewünschter Liefertermin:\n\nBitte vor kostenpflichtigen Leistungen Umfang und Zeitraum bestätigen.\n'),
+    'zh': ('a2a-router - 500 美元试点咨询', '你好，a2a-router：\n\n我对 500 美元的专人协助制造订单试点感兴趣。\n\n姓名和公司：\n零件和数量：\n已有供应商或报价：\n需要协助的事项：\n期望交付日期：\n\n请在开始任何收费服务前确认范围和时间安排。\n')
+}
+service_meta = {
+    'en': {
+        'name': 'a2a-router Guided Manufacturing Pilot',
+        'serviceType': 'Personally guided coordination for one manufacturing order',
+        'offerDescription': 'One guided order. Scope and timeline confirmed in writing before invoicing. Manufacturing and shipping costs are separate; applicable taxes are specified in the proposal.'
+    },
+    'de': {
+        'name': 'a2a-router Begleiteter Fertigungs-Pilot',
+        'serviceType': 'Persönlich begleitete Koordination für einen Fertigungsauftrag',
+        'offerDescription': 'Ein begleiteter Auftrag. Umfang und Zeitraum werden vor Rechnungsstellung schriftlich bestätigt. Fertigung und Versand separat; etwaige Steuern werden im Angebot ausgewiesen.'
+    },
+    'zh': {
+        'name': 'a2a-router 专人协助制造订单试点',
+        'serviceType': '面向单个制造订单的专人协调服务',
+        'offerDescription': '单个专人协助订单。开票前书面确认范围和时间安排。制造和运输费用另计，适用税费将在报价中列明。'
+    }
 }
 for locale, (title, description) in pilot_meta.items():
     meta[locale].update(title=title, description=description, headline=title, ogDescription=description, vision=description)
@@ -246,7 +263,8 @@ for locale in ['en','zh','de']:
         page=re.sub('<meta '+attr+' content="[^"]*">','<meta '+attr+' content="'+escape(m[key],quote=True)+'">',page)
     page=re.sub(r'<meta property="og:url"[^>]+>','<meta property="og:url" content="'+url+'"><meta property="og:locale" content="'+m['ogLocale']+'">',page)
     graph={'@context':'https://schema.org','@graph':[{'@type':'WebSite','name':'a2a-router','url':url,'inLanguage':langs[locale]},{'@type':'SoftwareApplication','name':'a2a-router Order Passport' if locale=='en' else 'a2a-router 订单档案' if locale=='zh' else 'a2a-router Auftrags-Pass','applicationCategory':'BusinessApplication','operatingSystem':'Web browser','url':url+'#brief','inLanguage':langs[locale],'description':m['description'],'offers':{'@type':'Offer','price':'0','priceCurrency':m['currency']}}]}
-    graph['@graph'].append({'@type':'Service','name':'a2a-router Guided Manufacturing Pilot','description':m['description'],'url':url+'#pilot','serviceType':'Personally guided coordination for one manufacturing order','areaServed':{'@type':'Country','name':'United States'},'provider':{'@type':'Organization','name':'FINAL MASTER LLC','email':'go@vibe-manufacturing.com'},'offers':{'@type':'Offer','price':'500','priceCurrency':'USD','url':url+'#pilot','description':'One guided order. Scope and timeline confirmed in writing before invoicing. Manufacturing and shipping costs are separate; applicable taxes are specified in the proposal.'}})
+    sm = service_meta[locale]
+    graph['@graph'].append({'@type':'Service','name':sm['name'],'description':m['description'],'url':url+'#pilot','serviceType':sm['serviceType'],'areaServed':['United States','International'],'provider':{'@type':'Organization','name':'FINAL MASTER LLC','email':'go@vibe-manufacturing.com'},'offers':{'@type':'Offer','price':'500','priceCurrency':'USD','url':url+'#pilot','description':sm['offerDescription']}})
     # The free software and the paid service are separate offers.
     graph['@graph'][1]['description'] = {'en':'Free browser-local manufacturing briefs and order history.','de':'Kostenlose Fertigungsbriefe und lokale Auftragshistorie im Browser.','zh':'免费的浏览器本地制造要求与订单记录。'}[locale]
     page=re.sub(r'<script type="application/ld\+json">.*?</script>','<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False,separators=(',',':'))+'</script>',page)

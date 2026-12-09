@@ -1,4 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>a2a-router · Agent tools & API</title><meta name="description" content="Prepare manufacturing briefs with a2a-router over WebMCP, remote MCP and REST. Read current capabilities and limits before calling tools."><link rel="canonical" href="https://www.a2a-router.com/agents.html"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><script defer src="/vendor/webmcp-polyfill.js"></script><script defer data-domain="www.a2a-router.com" src="https://agenttracking.co/agent.js"></script><script defer src="/lib/i18n.js"></script><script defer src="/lib/manufacturing.js"></script><script defer src="/passport.js"></script><script defer src="/app.js"></script></head><body><header class="site-header"><a class="logo" href="/">a2a<span class="slash">/</span>router</a><nav><a href="/openapi.json">OpenAPI</a><a class="nav-cta" href="/#brief">Open the product ↗</a></nav></header><main class="container document"><p class="eyebrow">AGENT INTERFACES / LIVE MVP</p><h1>One brief.<br><em>Three ways to call it.</em></h1><p>a2a-router is an order passport MVP for agent-assisted manufacturing. Browser users can keep a self-reported local event history. Agents can read requirements and prepare the same structured draft. These tools do not save an order, submit a request, contact manufacturers or pay.</p><h2>Browser tools · WebMCP</h2><p>The home page and this page register these read-only tools through <code>document.modelContext.registerTool</code>. A locally served WebMCP polyfill preserves native support when available. Browser agent access depends on the browser or agent integration; a manifest does not guarantee compatibility with a particular assistant.</p><table><thead><tr><th>Tool</th><th>Input</th><th>Result</th></tr></thead><tbody><tr><td>get_project_status</td><td>{}</td><td>Live capabilities, endpoints and planned features</td></tr><tr><td>get_manufacturing_requirements</td><td>process</td><td>Required specifications, drawing formats, process checks</td></tr><tr><td>prepare_manufacturing_brief</td><td>process, description, material, quantity, country, acceptance</td><td>Validated draft and unresolved questions</td></tr></tbody></table><h2>Remote MCP</h2><p>Connect an MCP client to <code>https://www.a2a-router.com/api/mcp</code> using Streamable HTTP. No account is required for read-only brief preparation. Call <code>initialize</code>, then <code>tools/list</code>.</p><pre>{
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a2a-router · Agent tools, API &amp; self-hosting</title>
+<meta name="description" content="Prepare manufacturing briefs with a2a-router over WebMCP, remote MCP and REST, or self-host a private A2A/MCP bridge and 24/7 agent on a Linux VPS.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#0a0e27">
+<link rel="canonical" href="https://www.a2a-router.com/agents.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.a2a-router.com/agents.html"><meta property="og:site_name" content="a2a-router"><meta property="og:title" content="a2a-router · Agent tools, API &amp; self-hosting"><meta property="og:description" content="Prepare manufacturing briefs over WebMCP, remote MCP and REST, or self-host a private A2A/MCP bridge and 24/7 agent on a Linux VPS.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="a2a-router · Agent tools, API &amp; self-hosting"><meta name="twitter:description" content="Prepare manufacturing briefs over WebMCP, remote MCP and REST, or self-host a private A2A/MCP bridge and 24/7 agent on a Linux VPS.">
+<script defer src="/vendor/webmcp-polyfill.js"></script>
+<script async data-domain="www.a2a-router.com" src="https://agenttracking.co/agent.js"></script>
+<script defer src="/lib/i18n.js"></script>
+<script defer src="/lib/manufacturing.js"></script>
+<script defer src="/passport.js"></script>
+<script defer src="/app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ticker"><span>POST-LABOR / BUILT IN THE OPEN</span><span>MANUFACTURING FIRST</span><span>A2A ⇄ MCP + WEBMCP</span></div>
+<header class="site-header"><a class="logo" href="/" aria-label="a2a-router home"><span class="logo-mark" aria-hidden="true"></span>a2a<span class="slash">/</span>router</a><div class="header-actions"><nav aria-label="Primary"><a href="/#brief">Order passport</a><a href="#self-host">Self-hosting &amp; VPS</a><a href="/openapi.json">OpenAPI</a><a class="nav-cta" href="/#pilot">Discuss your pilot ↗</a></nav><div class="language-switcher" aria-label="Language"><a href="/" lang="en-US" hreflang="en-US">EN</a><a href="/zh/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="/de/" lang="de" hreflang="de">DE</a></div></div></header>
+<main id="main" class="container document">
+<p class="eyebrow">AGENT INTERFACES / LIVE MVP</p>
+<h1>One brief.<br><em>Three ways to call it.</em></h1>
+<p>a2a-router is an order passport MVP for agent-assisted manufacturing. Browser users can keep a self-reported local event history. Agents can read requirements and prepare the same structured draft. These tools do not save an order, submit a request, contact manufacturers or pay.</p>
+
+<h2>Browser tools · WebMCP</h2>
+<p>The home page and this page register these read-only tools through <code>document.modelContext.registerTool</code>. A locally served WebMCP polyfill preserves native support when available. Browser agent access depends on the browser or agent integration; a manifest does not guarantee compatibility with a particular assistant.</p>
+<div class="table-wrap"><table><caption>Browser-side WebMCP tools registered on a2a-router</caption><thead><tr><th scope="col">Tool</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead><tbody><tr><td><code>get_project_status</code></td><td><code>{}</code></td><td>Live capabilities, endpoints and planned features</td></tr><tr><td><code>get_manufacturing_requirements</code></td><td><code>process</code></td><td>Required specifications, drawing formats, process checks</td></tr><tr><td><code>prepare_manufacturing_brief</code></td><td><code>process, description, material, quantity, country, acceptance</code></td><td>Validated draft and unresolved questions</td></tr></tbody></table></div>
+
+<h2>Remote MCP</h2>
+<p>Connect an MCP client to <code id="mcp-endpoint-url">https://www.a2a-router.com/api/mcp</code> using Streamable HTTP. No account is required for read-only brief preparation. Call <code>initialize</code>, then <code>tools/list</code>.</p>
+<p class="copy-inline"><span class="copy"><button type="button" class="copy-button secondary" command="--copy" commandfor="mcp-endpoint-url">Copy MCP endpoint</button><span class="copy-tip" role="status"></span></span></p>
+<div class="code-block">
+<div class="code-toolbar"><span>JSON-RPC 2.0 · tools/call</span><span class="copy"><button type="button" class="copy-button secondary" command="--copy" commandfor="mcp-example">Copy JSON</button><span class="copy-tip" role="status"></span></span></div>
+<pre id="mcp-example" tabindex="0">{
   "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
     "name": "a2a_router.prepare_manufacturing_brief",
@@ -11,4 +46,46 @@
       "acceptance": "Buyer checks quantity, critical dimensions against the approved drawing and finish."
     }
   }
-}</pre><p>The other new tool is <code>a2a_router.manufacturing_requirements</code>. Existing status, pledge and bridge tools remain available. Bridge calls can invoke external tools with side effects; get the user's authorization for the actual external action.</p><h2>REST API</h2><table><thead><tr><th>Method & route</th><th>Action</th></tr></thead><tbody><tr><td>GET /api/status</td><td>Current product status</td></tr><tr><td>GET /api/requirements?process=sheet_metal</td><td>Read process requirements</td></tr><tr><td>POST /api/brief</td><td>Prepare a draft from application/json; form-urlencoded returns an HTML review</td></tr></tbody></table><p>Process values: <code>cnc_machining</code>, <code>sheet_metal</code>, <code>additive_manufacturing</code>. Quantity must be an integer from 1 to 100000. Country is a two-letter destination code. Acceptance criteria are required. Optional: tolerance, finish, deadline, drawingUrl. Drawing links are not fetched.</p><h2>Discovery</h2><p><a href="/openapi.json">OpenAPI 3.1</a> · <a href="/.well-known/api-catalog">API catalogue</a> · <a href="/.well-known/webmcp">WebMCP convention manifest</a> · <a href="/.well-known/a2a-router.json">Discovery index</a> · <a href="/server.json">MCP server card</a> · <a href="/.well-known/agent-card.json">Signed A2A Agent Card</a> · <a href="/llms.txt">llms.txt</a></p><h2>Read the limits</h2><p>The published signed pledge and Agent Card are unchanged historical bridge metadata and remain self-attested. Read <a href="/api/status">current product status</a> separately. Local order events are entered by the user and verified for hash consistency only. Factory identity, delivery and payment are not independently verified. There is no central production ledger, paid audit, escrow or buyer protection today.</p><p>The brief API returns a draft without application-level order storage. Browser form preparation uses the same logic locally. Local passports can be exported and imported; do not put private tokens in drawing links. No tool in this release registers a factory or pays a supplier. Agent Tracking records page paths, referral domains and tool names, duration and result status; the embedded script does not send tool arguments or form values. See <a href="/#privacy">data use</a>.</p><a class="button" href="/#brief">Create an order passport ↗</a></main></body></html>
+}</pre>
+</div>
+<p>The other manufacturing tool is <code>a2a_router.manufacturing_requirements</code>. Existing status, pledge and bridge tools remain available. Bridge calls can invoke external tools with side effects; get the user's authorization for the actual external action.</p>
+
+<h2>REST API</h2>
+<div class="table-wrap"><table><caption>Public HTTP endpoints for status, requirements, and brief preparation</caption><thead><tr><th scope="col">Method &amp; route</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>GET /api/status</code></td><td>Current product status</td></tr><tr><td><code>GET /api/requirements?process=sheet_metal</code></td><td>Read process requirements</td></tr><tr><td><code>POST /api/brief</code></td><td>Prepare a draft from <code>application/json</code>; <code>form-urlencoded</code> returns an HTML review</td></tr></tbody></table></div>
+<p>Process values: <code>cnc_machining</code>, <code>sheet_metal</code>, <code>additive_manufacturing</code>. Quantity must be an integer from 1 to 100000. Country is a two-letter destination code. Acceptance criteria are required. Optional: <code>tolerance</code>, <code>finish</code>, <code>deadline</code>, <code>drawingUrl</code>. Drawing links are not fetched.</p>
+
+<section id="self-host" class="self-host-box">
+<p class="eyebrow">SELF-HOSTING &amp; 24/7 AGENT VPS</p>
+<h2>Run your own agent and private bridge.</h2>
+<p>The public bridge at <code>/api/mcp</code> and <code>/api/a2a</code> blocks localhost, private IPs, and reserved ranges by design, and does not persist credentials or sessions. If your team wants a 24/7 AI agent (such as Hermes, OpenClaw, or a custom MCP/A2A worker) or wants to self-host <code>a2a-router</code> behind your own HTTPS proxy, deploy it on a dedicated Linux VPS.</p>
+<div class="code-block">
+<div class="code-toolbar"><span>Quick start on Ubuntu / Debian VPS</span><span class="copy"><button type="button" class="copy-button secondary" command="--copy" commandfor="vps-quickstart">Copy commands</button><span class="copy-tip" role="status"></span></span></div>
+<pre id="vps-quickstart" tabindex="0">git clone https://github.com/shufflethis/a2a-router.git
+cd a2a-router/landing
+node --test tests/product.test.cjs
+node scripts/dev.cjs
+# Put Caddy or Nginx with HTTPS in front for remote MCP/A2A agents</pre>
+</div>
+<div class="hosting-callout">
+<div>
+<p class="tag">RECOMMENDED HOST · AFFILIATE LINK</p>
+<h3>Hostinger KVM VPS for persistent agents</h3>
+<p>For teams that want predictable monthly billing, full root SSH, and Docker support without managing enterprise cloud IAM, we recommend <strong>Hostinger KVM VPS</strong> (KVM 2 with 2 vCPU / 8 GB RAM for a single 24/7 agent + bridge; KVM 4 with 4 vCPU / 16 GB RAM for multi-agent setups). Technical note: a CPU VPS runs orchestration, MCP servers, and API calls, not local GPU inference.</p>
+</div>
+<div class="hosting-callout-cta">
+<a class="button" data-agent-goal="hostinger_vps_referral" href="https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai" target="_blank" rel="sponsored noopener noreferrer">Launch on Hostinger VPS (affiliate) ↗</a>
+<p class="fine">Affiliate disclosure: Uses referral code <code>hermesai</code>. We may earn a commission at no extra cost to you. a2a-router is MIT-licensed and runs on any Linux VPS.</p>
+</div>
+</div>
+</section>
+
+<h2>Discovery</h2>
+<p><a href="/openapi.json">OpenAPI 3.1</a> · <a href="/.well-known/api-catalog">API catalogue</a> · <a href="/.well-known/webmcp">WebMCP convention manifest</a> · <a href="/.well-known/a2a-router.json">Discovery index</a> · <a href="/server.json">MCP server card</a> · <a href="/.well-known/agent-card.json">Signed A2A Agent Card</a> · <a href="/llms.txt">llms.txt</a></p>
+
+<h2>Read the limits</h2>
+<p>The published signed pledge and Agent Card are unchanged historical bridge metadata and remain self-attested. Read <a href="/api/status">current product status</a> separately. Local order events are entered by the user and verified for hash consistency only. Factory identity, delivery and payment are not independently verified. There is no central production ledger, paid audit, escrow or buyer protection today.</p>
+<p>The brief API returns a draft without application-level order storage. Browser form preparation uses the same logic locally. Local passports can be exported and imported; do not put private tokens in drawing links. No tool in this release registers a factory or pays a supplier. Agent Tracking records page paths, referral domains and tool names, duration and result status; the embedded script does not send tool arguments or form values. See <a href="/#privacy">data use</a>.</p>
+<div class="actions"><a class="button" href="/#brief">Create an order passport ↗</a><a class="text-link" href="/#pilot">Ask about the $500 guided pilot →</a></div>
+</main>
+<footer class="container"><div><a class="logo" href="/">a2a<span class="slash">/</span>router</a><p>Orders for the agent economy.<br>Open interfaces. Real outcomes.</p></div><div class="footer-links"><a href="/">Home</a><a href="/#hosting">Agent VPS</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/shufflethis/a2a-router">GitHub ↗</a><a href="https://x.com/wuebbe">Contact: @wuebbe ↗</a><a href="https://vibe-manufacturing.com/imprint">Company information ↗</a><a href="/#privacy">Data use: see FAQ</a></div><p class="footer-bottom">© 2026 a2a-router · Order Passport MVP · Audits, a central ledger, and payments are planned.</p></footer>
+</body></html>

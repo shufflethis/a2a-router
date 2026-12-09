@@ -92,3 +92,18 @@ test('Existing signed Agent Card remains cryptographically valid', () => {
   const payload = Buffer.from(JSON.stringify(stable(card))).toString('base64url');
   assert.equal(crypto.verify(null, Buffer.from(signature.protected + '.' + payload), crypto.createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(signature.signature, 'base64url')), true);
 });
+test('Landing pages and metadata publish Hostinger VPS affiliate link cleanly without typographic dashes', async () => {
+  const affiliateUrl = 'https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai';
+  for (const rel of ['../index.html', '../de/index.html', '../zh/index.html', '../agents.html']) {
+    const html = fs.readFileSync(require.resolve(rel), 'utf8');
+    assert.ok(html.includes(affiliateUrl), `${rel} missing Hostinger affiliate link`);
+    assert.ok(html.includes('rel="sponsored noopener noreferrer"'), `${rel} missing sponsored rel`);
+    assert.ok(!/[\u2013\u2014]/.test(html), `${rel} contains forbidden typographic dash`);
+    const ldMatch = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
+    if (ldMatch) assert.doesNotThrow(() => JSON.parse(ldMatch[1]), `${rel} has invalid JSON-LD`);
+  }
+  const status = await call('status', { method: 'GET', headers: {} });
+  assert.equal(status.code, 200);
+  assert.equal(status.data.recommendedHosting.url, affiliateUrl);
+  assert.equal(status.data.recommendedHosting.affiliate, true);
+});

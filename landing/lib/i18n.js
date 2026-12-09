@@ -54,7 +54,7 @@
     'Ungültige Auftragsspezifikation.': ['Ungültige Auftragsspezifikation.', 'Invalid order specifications.', '订单规格无效。'],
     'Ungültige Ereignisliste.': ['Ungültige Ereignisliste.', 'Invalid event list.', '事件列表无效。'],
     'Unbekannter Ereignistyp.': ['Unbekannter Ereignistyp.', 'Unknown event type.', '未知事件类型。'],
-    'Bitte eine Notiz mit 3–2000 Zeichen eintragen.': ['Bitte eine Notiz mit 3–2000 Zeichen eintragen.', 'Enter a note with 3–2000 characters.', '请填写 3–2000 个字符的备注。'],
+    'Bitte eine Notiz mit 3-2000 Zeichen eintragen.': ['Bitte eine Notiz mit 3-2000 Zeichen eintragen.', 'Enter a note with 3-2000 characters.', '请填写 3-2000 个字符的备注。'],
     'Belegverweis darf höchstens 1000 Zeichen haben.': ['Belegverweis darf höchstens 1000 Zeichen haben.', 'Evidence references must be 1000 characters or fewer.', '凭证引用不得超过 1000 个字符。'],
     'Abschlusshash stimmt nicht überein.': ['Abschlusshash stimmt nicht überein.', 'The final hash does not match.', '最终哈希值不匹配。'],
     'Maximal 1000 Ereignisse pro Pass.': ['Maximal 1000 Ereignisse pro Pass.', 'Up to 1000 events per passport.', '每份档案最多包含 1000 个事件。'],
@@ -80,7 +80,13 @@
     processRequired: ['Bitte ein unterstütztes Verfahren auswählen.', 'Select a supported manufacturing process.', '请选择支持的制造工艺。'],
     badBrief: ['Der Auftrag muss ein gültiges Objekt sein.', 'The brief must be a valid object.', '制造要求必须为有效对象。'],
     badChainEvent: ['Hash-Kette ungültig bei Ereignis {count}.', 'Invalid hash chain at event {count}.', '第 {count} 个事件的哈希链无效。'],
-    oversizedBrief: ['Der Brief überschreitet 16000 Bytes.', 'The brief exceeds 16000 bytes.', '制造要求超过 16000 字节。']
+    oversizedBrief: ['Der Brief überschreitet 16000 Bytes.', 'The brief exceeds 16000 bytes.', '制造要求超过 16000 字节。'],
+    copied: ['Kopiert', 'Copied', '已复制'],
+    copyFailed: ['Kopieren fehlgeschlagen', 'Copy failed', '复制失败'],
+    exampleLoaded: ['Beispielteil geladen. Werte prüfen und bei Bedarf anpassen.', 'Example part loaded. Review and adjust before saving.', '已填入示例零件，请按需修改。'],
+    pilotSubjectPrefix: ['a2a-router - Pilotanfrage für 500 US-Dollar', 'a2a-router - US$500 pilot inquiry', 'a2a-router - 500 美元试点咨询'],
+    pilotBodyIntro: ['Hallo a2a-router,\n\nich interessiere mich für den begleiteten Fertigungs-Pilot für 500 US-Dollar mit diesem vorbereiteten Brief:', 'Hi a2a-router,\n\nI am interested in the US$500 guided manufacturing pilot using this prepared brief:', '你好，a2a-router：\n\n我对 500 美元的专人协助制造订单试点感兴趣，以下是我准备的制造要求：'],
+    pilotBodyOutro: ['Bitte vor kostenpflichtigen Leistungen Umfang und Zeitraum bestätigen.', 'Please confirm the scope and timeline before any paid work.', '请在开始任何收费服务前确认范围和时间安排。']
   };
   const fields = { process: 'Verfahren', material: 'Material', quantity: 'Stückzahl', country: 'Lieferland', description: 'Auftrag', acceptance: 'Abnahme', tolerance: 'Toleranzen', finish: 'Oberfläche', deadline: 'Termin', drawingUrl: 'Zeichnungslink' };
   function locale(value = root.document?.documentElement.lang || 'en') { return /^zh/i.test(value) ? 'zh' : /^de/i.test(value) ? 'de' : 'en'; }

@@ -107,14 +107,14 @@ Planned:
 | Vector DB | Qdrant | Open-source, performant |
 | Primary DB | PostgreSQL | Battle-tested, JSONB-friendly |
 | Cache | Redis | Standard choice |
-| Infrastructure | Hetzner Cloud + Vercel | Cost-effective, EU-friendly |
+| Infrastructure | [Hostinger KVM VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai) (affiliate link) + Vercel | Predictable monthly Linux VPS for 24/7 agents and private bridge + Vercel edge frontend |
 
 ## Why this stack
 
 - **Python** for protocol-translation layers — the agent ecosystem speaks Python
 - **Rust** for hot-path transaction routing — every ms matters in agent chains
 - **PostgreSQL** as source of truth, **Qdrant** for vector search
-- **Hetzner** keeps costs predictable; Vercel handles edge frontend
+- **Hostinger KVM VPS** ([affiliate link, code `hermesai`](https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai)) for predictable monthly Linux hosting of 24/7 AI agents (Hermes, OpenClaw, MCP/A2A workers) and private bridge instances; Vercel handles the edge frontend. Any standard Linux VPS works without lock-in.
 - **Open-source-first** — no vendor lock-in on core components
 
 ## Detailed component specs

@@ -18,6 +18,16 @@ the address is also visible for manual use in webmail. There is no lead-submissi
 backend, automated notification, checkout or assertion that an inquiry was received.
 Local passports are never attached automatically. Handle inbound inquiries manually.
 
+## Agent hosting recommendation
+
+`/#hosting` (EN/DE/ZH) and `/agents.html#self-host` document how teams can run
+24/7 AI agents (such as Hermes, OpenClaw, or custom MCP/A2A clients) or a
+self-hosted private `a2a-router` bridge on a dedicated Linux VPS. The section
+recommends Hostinger KVM VPS using affiliate link
+`https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai` with
+`rel="sponsored noopener noreferrer"` and explicit affiliate disclosure. No VPS
+is required to use the browser-local Order Passport or public endpoints.
+
 ## Local checks
 
 No build step or runtime npm dependencies are required.

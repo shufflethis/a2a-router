@@ -24,7 +24,7 @@
     required: ['process', 'description', 'material', 'quantity', 'country', 'acceptance']
   };
   const status = {
-    project: 'a2a-router', product: 'a2a-router Order Passport', status: 'order_passport_mvp', primaryMarket: 'United States', locales: { 'en-US': base + '/', 'zh-Hans': base + '/zh/', de: base + '/de/' }, updatedAt: '2026-10-11',
+    project: 'a2a-router', product: 'a2a-router Order Passport', status: 'order_passport_mvp', primaryMarket: 'United States', locales: { 'en-US': base + '/', 'zh-Hans': base + '/zh/', de: base + '/de/' }, updatedAt: '2026-12-09',
     purpose: 'An order passport and trust infrastructure for agent-assisted manufacturing. Post-labor is the long-term vision; manufacturing is the first market.',
     live: {
       website: base + '/', briefBuilder: base + '/#brief', localOrderPassport: base + '/#orders', briefApi: base + '/api/brief',
@@ -36,6 +36,7 @@
       agentDocumentation: base + '/agents.html'
     },
     optionalHandoffs: { manufacturingRequest: 'https://vibe-manufacturing.com/request-quote', note: 'Optional external service. Not required to use a2a-router; no automatic transfer.' },
+    recommendedHosting: { provider: 'Hostinger KVM VPS', url: 'https://www.hostinger.com/vps-hosting?REFERRALCODE=hermesai', referralCode: 'hermesai', affiliate: true, required: false, note: 'Optional Linux VPS recommendation for running 24/7 AI agents or self-hosting a private a2a-router bridge.' },
     planned: {
       factoryAttestations: 'Paid evidence review of identity, capabilities and certificate scope; not yet available.',
       orderLedger: 'Persistent evidence-backed order events, delivery, acceptance, disputes and payment; not yet available.',
